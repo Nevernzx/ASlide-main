@@ -3,16 +3,13 @@
 # 定义环境名称
 ENV_NAME="aslide"
 
-echo "=== 1. 创建全新的 Conda 环境 ==="
-# 使用 Python 3.8 以保持与 Aslide 较好的兼容性
-conda create -n $ENV_NAME python=3.8 -y
+echo "=== 1. 创建环境并直接安装 OpenSlide ==="
+# 一步到位：直接指定 -c conda-forge，同时安装 python 和 openslide
+# 这样 Conda 不需要处理“默认源”和“forge源”的冲突，速度会快很多
+conda create -n $ENV_NAME -c conda-forge python=3.8 openslide-python -y
+
 source $(conda info --base)/etc/profile.d/conda.sh
 conda activate $ENV_NAME
-
-echo "=== 2. 安装系统库与 Python 依赖 ==="
-# 安装 OpenSlide 库 (解决之前的 libopenslide 报错)
-# 安装 olefile (解决当前的 ImportError)
-conda install -c conda-forge openslide-python -y
 pip install olefile opencv-python numpy pillow
 
 echo "=== 3. 解决 GLIBC 版本不匹配与 OpenCV 加载警告 ==="
